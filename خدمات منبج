@@ -1,0 +1,39 @@
+function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+
+    sheet.appendRow([
+      new Date(),
+      data.project || "",
+      data.serviceLocation || "",
+      data.fullName || "",
+      data.age || "",
+      data.birthDate || "",
+      data.nationalId || "",
+      data.brotherWorkLocation || "",
+      data.complaint || "",
+      data.serviceProvided || "",
+      data.doctorName || "",
+      data.doctorSpecialty || "",
+      data.diagnosticProcedures || "",
+      data.admittedToHospital || "",
+      data.isSurgical || "",
+      data.readingCase || "",
+      data.surgeryBooked || "",
+      data.treatmentGiven || "",
+      data.suspended || "",
+      data.transferredOutsideManbij || "",
+      data.deathOccurred || "",
+      data.notes || ""
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "success" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
